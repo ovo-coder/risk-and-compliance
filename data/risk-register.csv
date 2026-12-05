@@ -1,0 +1,23 @@
+﻿# risk-register.csv -- commercial bank, funds asset, five risks
+#
+# Two scores per risk, on purpose:
+#
+#   likelihood_orig, severity_orig  scored against the stated operating
+#                                   environment only, the way the matrix asks
+#   likelihood_eff,  severity_eff   re-scored against the controls the bank is
+#                                   described as having
+#
+# The gap between them is the finding. A register that scores inherent risk and
+# calls it the risk is a register that cannot show the value of any control,
+# which means it can never justify buying one. analysis/02 walks through the
+# one risk where the re-score changes the priority and the one where it does
+# not, because using a technique that never changes anything is not analysis.
+#
+# L and S are 1-3. priority = L * S (1-9). band is the response tier.
+
+risk_id,asset,risk,description,likelihood_orig,severity_orig,likelihood_eff,severity_eff,band,notes
+R1,Funds,Business email compromise,"An employee is tricked into sharing confidential information.",2,2,2,2,medium,"Social engineering does not weaken because a control exists; it moves. The 2019-2023 wave of BEC is built on supplier-invoice impersonation and mailbox rules, neither of which a firewall or an AV signature sees. Severity stays at 2 because the bank can reverse a payment if it acts inside the recall window — that window is the control, not the firewall. Unchanged on re-score, which is itself the finding: this is the risk the control set does nothing about."
+R2,Funds,Compromised user database,"Customer data is poorly encrypted.",2,3,1,3,high,"Original likelihood 2 assumed no encryption, which the environment does not state. A bank holding 2,200 customer accounts is subject to GLBA Safeguards and, in practice, has encryption at rest — so scoring 2 scores the absence of a control against the presence of a legal obligation. Effective likelihood drops to 1: at-rest encryption is audited annually and the failure required is a misconfiguration rather than an attacker. Severity stays 3 because 2,000 individual and 200 commercial records is a notification event either way."
+R3,Funds,Financial records leak,"A database server of backed up data is publicly accessible.",3,3,3,3,critical,"The one risk where no reasonable control set changes the score. Stated as 'publicly accessible' — an internet-reachable host with no authentication in front of it. Exposure does not require exploitation, only indexing: a search crawler is enough. Severity 3 because it is the same 2,200 records plus the bank's own financial position. This is the register's top item and stays there."
+R4,Funds,Theft,"The bank's safe is left unlocked.",1,3,1,3,high,"Likelihood 1 rests on the environment: low-crime coastal area, a professional sports team and ten local businesses as marketing partners, meaning the branch has a public-facing footfall. A safe left unlocked in a low-crime area is still a low likelihood. Severity 3 because Federal Reserve cash requirements mean the loss is simultaneously financial and a regulatory breach. Priority 3 of 9, and it belongs last despite a catastrophic severity — this is the clearest case in the register of severity without likelihood being a bad basis for sequencing."
+R5,Funds,Supply chain disruption,"Delivery delays due to natural disasters.",1,2,1,2,low,"Coastal area, so hurricanes are plausible; a hurricane reaching this branch is a multi-year event, hence 1. Severity 2 rather than 3 because the bank holds a cash buffer sized for Federal Reserve requirements, which absorbs a short delay. This is also the only risk in the register that is not a security risk — it is business continuity, and filing it under a security register is a decision worth naming, because it changes who owns the response."

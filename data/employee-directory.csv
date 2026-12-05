@@ -1,0 +1,42 @@
+# employee-directory.csv -- transcribed from the payroll exercise
+#
+# WHAT CHANGED FROM THE SOURCE, AND WHY
+#
+# The original spreadsheet assigned each employee a real, routable IPv4 address
+# from public space. That is normal for synthetic course data, but it means the
+# file cannot be republished: those addresses resolve to real organisations, and
+# printing one next to a person's name is an accusation about a stranger.
+#
+# So every address here is rewritten into RFC 5737 documentation ranges, and the
+# mapping is consistent — the employee whose address the event log points at is
+# given 203.0.113.200, and the event log in scripts/access_check.py uses the
+# same value. The join still works; it just no longer names anybody.
+#
+# Nothing else is altered. Names, roles, statuses, dates, authorizations and
+# last-access values are as the exercise had them, including the records that
+# contradict each other — those contradictions are the investigation.
+#
+# The email domain is the one other change. The source used erems.net, which is
+# unresolvable today but is still a .net someone could register tomorrow, and
+# putting a person's name on a domain we do not control is the same mistake as
+# the addresses. It is now erems.example — the .example TLD is reserved by
+# RFC 2606 and can never be delegated, so it is true-by-construction that this
+# mail goes nowhere.
+#
+# last_access_days is the "(N ago)" figure as a signed day count relative to the
+# event: 0 = same day, -1 = the day before, -730 = two years before. A number
+# rather than prose so the check can reason about it. Note that -5 means "five
+# days before the event", NOT "five days after it" — worth stating because
+# reading it the other way flips the whole finding.
+
+name,role,email,ip,status,authorization,last_access_days,start_date,end_date
+Lisa Lawrence,Office manager,l.lawrence@erems.example,198.51.100.11,Full-time,Admin,0,2019-10-01,N/A
+Jesse Pena,Graphic designer,j.pena@erems.example,198.51.100.12,Part-time,Admin,-1,2020-11-16,N/A
+Catherine Martin,Sales associate,catherine_M@erems.example,198.51.100.13,Full-time,Admin,0,2019-10-01,N/A
+Jyoti Patil,Account manager,j.patil@erems.example,198.51.100.14,Full-time,Admin,0,2019-10-01,N/A
+Joanne Phelps,Sales associate,j_phelps123@erems.example,198.51.100.15,Seasonal,Admin,-730,2020-11-16,2020-01-31
+Ariel Olson,Owner,a.olson@erems.example,198.51.100.16,Full-time,Admin,0,2019-08-01,N/A
+Robert Taylor Jr.,Legal attorney,rt.jr@erems.example,203.0.113.200,Contractor,Admin,-5,2019-09-04,2019-12-27
+Amanda Pearson,Manufacturer,amandap987@erems.example,198.51.100.17,Contractor,Admin,-90,2019-08-05,N/A
+George Harris,Security analyst,georgeharris@erems.example,198.51.100.18,Full-time,Admin,-1,2022-01-24,N/A
+Lei Chu,Marketing,lei.chu@erems.example,198.51.100.19,Part-time,Admin,-2,2020-11-16,2020-01-31

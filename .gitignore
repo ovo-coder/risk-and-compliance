@@ -1,0 +1,29 @@
+# Source material stays on disk. The original spreadsheets, PDFs and DOCX files
+# these exercises came from are coursework, not artefacts, and the payroll
+# workbook in particular contains routable public IPs — see the README. What is
+# committed is the extracted, sanitised data in data/.
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.pptx
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch
+scratch/
+out/
+*.log

@@ -1,0 +1,41 @@
+﻿# controls-baseline.csv -- Botium Toys controls assessment, evidence-mapped
+#
+# One row per control in the audit scope. The question this file answers is not
+# "does the control exist" — that is the easy half — but "what did the evidence
+# actually say", which includes "nothing".
+#
+# status values
+#   in_place   evidence explicitly states the control exists
+#   gap        evidence explicitly states the control does not exist, or states
+#              something that cannot coexist with the control
+#   unknown    the scope report never mentions it
+#
+#   `unknown` and `gap` are different findings with different owners. A gap has
+#   someone who decided not to buy the control. An unknown has nobody — the
+#   control was never assessed, so nobody has ever decided anything about it.
+#   Collapsing the two is the most common way an audit overstates itself.
+#
+# policy values
+#   required    demanded by a framework or regulation named in the scope
+#   recommended best practice, no legal driver
+#   none        optional
+#
+# rule is the identifier used by scripts/audit.py and analysis/01.
+
+control,category,type,policy,status,evidence
+Least Privilege,administrative,preventative,required,gap,"Scope report: 'Access controls pertaining to least privilege and separation of duties have not been implemented.'"
+Disaster recovery plans,administrative,corrective,required,gap,"Scope report: 'There are no disaster recovery plans currently in place, and the company does not have backups of critical data.'"
+Password policies,administrative,preventative,required,gap,"Scope report: 'Although a password policy exists, its requirements are nominal and not in line with current minimum password complexity requirements.' A nominal policy is a gap, not a partial pass: the control is the enforcement of a standard, and the standard is absent."
+Separation of duties,administrative,preventative,required,gap,"Scope report: 'Access controls pertaining to least privilege and separation of duties have not been implemented.'"
+Access control policies,administrative,preventative,required,unknown,"Not mentioned anywhere in the scope, goals and risk assessment report."
+Account management policies,administrative,preventative,required,unknown,"Not mentioned. Related to the leaver and contractor failures in the access-control case, but the audit never asks."
+Firewall,technical,preventative,required,in_place,"Scope report: 'The IT department has a firewall that blocks traffic based on an appropriately defined set of security rules.'"
+IDS,technical,detective,required,gap,"Scope report: 'The IT department has not installed an intrusion detection system (IDS).'"
+Encryption,technical,deterrent,required,gap,"Scope report: 'Encryption is not currently used to ensure confidentiality of customers' credit card information that is accepted, processed, transmitted, and stored locally.'"
+Backups,technical,corrective,required,gap,"Scope report: 'the company does not have backups of critical data.'"
+Antivirus software,technical,corrective,recommended,in_place,"Scope report: 'Antivirus software is installed and monitored regularly by the IT department.'"
+Password management system,technical,preventative,required,gap,"Scope report: 'There is no centralized password management system that enforces the password policy's minimum requirements.'"
+Manual monitoring for legacy systems,technical,preventative,recommended,gap,"Scope report: 'While legacy systems are monitored and maintained, there is no regular schedule in place for these tasks and intervention methods are unclear.'"
+Locks (offices storefront warehouse),physical,preventative,recommended,in_place,"Scope report: 'has sufficient locks'."
+CCTV surveillance,physical,preventative,recommended,in_place,"Scope report: 'up-to-date closed-circuit television (CCTV) surveillance'."
+Fire detection and prevention,physical,detective,recommended,in_place,"Scope report: 'functioning fire detection and prevention systems'."
